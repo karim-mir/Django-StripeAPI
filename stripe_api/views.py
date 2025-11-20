@@ -1,8 +1,5 @@
 import os
-from tabnanny import check
-
 import stripe
-
 from django.shortcuts import render, get_object_or_404
 from django.http import JsonResponse
 from django.conf import settings
@@ -12,7 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-stripe_api_key = os.getenv("STRIPE_API_KEY")
+stripe.api_key = os.getenv("STRIPE_SECRET_KEY")
 
 def item_detail(request, id):
     item = get_object_or_404(Item, id=id)
@@ -28,15 +25,19 @@ def create_checkout_session(request, id):
         checkout_session = stripe.checkout.Session.create(
             payment_method_types=["card"],
             line_items=[{
-                "price_data":{
-                    "name": item.name,
-                    "description": item.description,
+                "price_data": {
+                    "currency": "usd",
+                    "product_data": {
+                        "name": item.name,
+                        "description": item.description,
+                    },
+                    "unit_amount": item.price,
                 },
                 "quantity": 1,
             }],
             mode="payment",
             success_url=request.build_absolute_uri("/success/"),
-            cancel_url=request.build_absolute_uri("/cancel"),
+            cancel_url=request.build_absolute_uri("/cancel/"),
         )
 
         return JsonResponse({"id": checkout_session.id})
