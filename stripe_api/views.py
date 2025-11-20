@@ -43,3 +43,9 @@ def create_checkout_session(request, id):
         return JsonResponse({"id": checkout_session.id})
     except Exception as e:
         return JsonResponse({"error": str(e)})
+
+def success(request):
+    return render(request, 'stripe_api/success.html')
+
+def cancel(request):
+    return render(request, 'stripe_api/cancel.html')
