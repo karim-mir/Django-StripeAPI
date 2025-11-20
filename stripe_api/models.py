@@ -10,8 +10,8 @@ class Item(models.Model):
         verbose_name_plural = "Товары"
         ordering = ["-price"]
 
-        def __str__(self):
-            return self.name
+    def __str__(self):
+        return self.name
 
-        def get_price_in_dollars(self):
-            return self.price / 100
+    def get_price_in_dollars(self):
+        return self.price / 100
