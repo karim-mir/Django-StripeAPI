@@ -14,4 +14,5 @@ class Item(models.Model):
         return self.name
 
     def get_price_in_dollars(self):
-        return self.price / 100
+        """Конвертирует цену из центов в доллары и форматирует"""
+        return f"${self.price / 100:.2f}"
