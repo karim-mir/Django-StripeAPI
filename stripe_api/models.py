@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class Item(models.Model):
     name = models.CharField(max_length=100, verbose_name="Название")
     description = models.TextField(verbose_name="Описание")

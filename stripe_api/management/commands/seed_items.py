@@ -1,5 +1,7 @@
 from django.core.management.base import BaseCommand
+
 from stripe_api.models import Item
+
 
 class Command(BaseCommand):
     help = "Заполнет базу данных тестовыми данными"
@@ -23,7 +25,7 @@ class Command(BaseCommand):
             },
             {
                 "name": "Apple Watch Series 9",
-                'description': "Умные часы с расширенными функциями здоровья",
+                "description": "Умные часы с расширенными функциями здоровья",
                 "price": 39900,
             },
             {
@@ -36,14 +38,11 @@ class Command(BaseCommand):
         created_count = 0
         for item_data in items_data:
             item, created = Item.objects.get_or_create(
-                name=item_data["name"],
-                defaults=item_data
+                name=item_data["name"], defaults=item_data
             )
             if created:
                 created_count += 1
-                self.stdout.write(
-                    self.style.SUCCESS(f"Создан товар: {item.name}")
-                )
+                self.stdout.write(self.style.SUCCESS(f"Создан товар: {item.name}"))
 
             else:
                 self.stdout.write(
