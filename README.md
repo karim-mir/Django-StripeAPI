@@ -81,6 +81,28 @@ python manage.py seed_items
 ```
 python manage.py runserver
 ```
+## 🧪 Тестирование и покрытие кода
+### Структура тестов
+```commandline
+stripe_api/
+├── tests_dir/
+│   ├── __init__.py
+│   ├── test_models.py      # Тесты моделей
+│   └── test_views.py       # Тесты представлений
+```
+### Запуск тестов
+```commandline
+poetry run python manage.py test
+```
+### Покрытие кода
+```commandline
+# Установка зависимостей для покрытия
+poetry add --group dev pytest-cov pytest-django
+```
+```commandline
+# Генерация HTML-отчета о покрытии
+poetry run pytest --cov=stripe_api --cov-report=html:htmlcov
+```
 ## 🎯 Использование
 ### Тестирование платежей
 Перейдите на страницу товара:
