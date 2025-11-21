@@ -1,7 +1,6 @@
 import os
 
 import stripe
-from django.conf import settings
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, render
 from dotenv import load_dotenv
