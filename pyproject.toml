@@ -18,6 +18,19 @@ psycopg2-binary = "^2.9.11"
 stripe = "^14.0.0"
 
 
+[tool.poetry.group.dev.dependencies]
+pytest-cov = "^7.0.0"
+pytest-django = "^4.11.1"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+addopts = [
+    "--cov=.",
+    "--cov-report=html:htmlcov",
+    "--cov-report=term-missing"
+]
+
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
